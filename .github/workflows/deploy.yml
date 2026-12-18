@@ -145,6 +145,7 @@ jobs:
 
       - name: Load Allure history
         uses: actions/checkout@v4
+        if: always()
         continue-on-error: true
         with:
           ref: gh-pages
@@ -152,7 +153,7 @@ jobs:
 
       - name: Generate Allure report
         uses: simple-elf/allure-report-action@v1.15
-        id: allure-report
+        if: always()
         with:
           gh_pages: gh-pages-history
           allure_results: allure-results-combined
@@ -160,6 +161,7 @@ jobs:
 
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
+        if: always()
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
