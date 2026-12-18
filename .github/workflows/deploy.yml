@@ -159,6 +159,16 @@ jobs:
           allure_results: allure-results-combined
           allure_history: allure-history
 
+      - name: Verify allure-history is not empty
+        if: always()
+        run: |
+          echo "=== allure-history contents ==="
+          ls -la allure-history/ || true
+          echo "=== index.html check ==="
+          test -f allure-history/index.html && echo "index.html FOUND" || echo "index.html MISSING"
+          echo "=== file count ==="
+          find allure-history -type f | wc -l
+
       - name: Publish to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         if: always()
@@ -166,5 +176,6 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_branch: gh-pages
           publish_dir: allure-history
-          destination_dir: allure
-          keep_files: true
+          # destination_dir: allure
+          force_orphan: true
+          keep_files: false
