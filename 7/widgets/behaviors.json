@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"2458789a5eb233c4404fe4186fdab4b6","name":"Астрономический сервис","statistic":{"failed":1,"broken":0,"skipped":0,"passed":1,"unknown":0,"total":2}},{"uid":"a861481e4d4d5f7f313d17e33dfb9287","name":"Django Unit-тесты","statistic":{"failed":0,"broken":0,"skipped":0,"passed":2,"unknown":0,"total":2}}]}
