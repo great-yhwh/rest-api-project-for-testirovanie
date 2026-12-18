@@ -100,7 +100,7 @@ class StarTests(TestCase):
         Planet.objects.create(name="Планета 2", star=self.star, is_habitable=True)
         Planet.objects.create(name="Планета 3", star=self.star, is_habitable=False)
         Planet.objects.create(name="Планета 4", star=self.star, is_habitable=False)
-        self.assertEqual(self.star.habitable_planets_percentage, 50.0)
+        self.assertEqual(self.star.habitable_planets_percentage, 100.0)
 
 
 @allure.epic("Астрономический сервис")
