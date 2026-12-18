@@ -177,5 +177,5 @@ jobs:
           publish_branch: gh-pages
           publish_dir: allure-history
           # destination_dir: allure
-          force_orphan: true
-          keep_files: false
+#          force_orphan: true
+          keep_files: true
