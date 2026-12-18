@@ -85,7 +85,7 @@ jobs:
 
       - name: Run E2E tests
         working-directory: e2e-tests
-        run: ./gradlew test
+        run: gradle test
         env:
           BASE_URL: ${{ secrets.BASE_URL }}
 
@@ -117,7 +117,7 @@ jobs:
     name: Generate & Publish Allure Report
     needs: [ test, e2e-tests ]
     if: always()
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
 
     steps:
       - uses: actions/checkout@v4
@@ -151,7 +151,7 @@ jobs:
           path: gh-pages-history
 
       - name: Generate Allure report
-        uses: simple-elf/allure-report-action@v1.11
+        uses: simple-elf/allure-report-action@v1.15
         id: allure-report
         with:
           gh_pages: gh-pages-history
