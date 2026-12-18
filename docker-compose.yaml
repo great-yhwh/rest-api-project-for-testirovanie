@@ -15,11 +15,11 @@ services:
       retries: 5
 
   app:
-    build: .
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
     container_name: app_app
-    command: >
-      sh -c "python manage.py migrate &&
-             python manage.py runserver 0.0.0.0:8000"
+    command: python manage.py runserver 0.0.0.0:8000
     volumes:
       - .:/app
     ports:
@@ -38,6 +38,30 @@ services:
             - db.sqlite3
             - .venv/
             - __pycache__/
+
+  e2e-tests:
+    profiles: ["test"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.e2e
+    env_file:
+      - .env
+    volumes:
+      - ./allure-results-java:/app/build/allure-results
+    depends_on:
+      - app
+
+  allure:
+    profiles: [ "test" ]
+    image: frankescobar/allure-docker-service:latest
+    container_name: allure_service
+    ports:
+      - "5050:5050"
+    environment:
+      CHECK_RESULTS_EVERY_SECONDS: 1
+      KEEP_HISTORY: 1
+    volumes:
+      - ./allure-results:/app/allure-results
 
 volumes:
   postgres_data:

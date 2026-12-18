@@ -126,3 +126,10 @@ help.sh
 /graphify-out
 .cursor
 *.iml
+staticfiles/
+allure-results/
+allure-results-java/
+allure-results-python/
+allure-history/
+allure-report/
+gh-pages-history/
